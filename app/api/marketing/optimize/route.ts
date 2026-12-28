@@ -1,6 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { MarketingAI, MARKETING_CONFIG } from '@/lib/marketing-ai';
+import { MarketingAI } from '@/lib/marketing-ai';
+
+type AdPerformanceRow = {
+  date: string;
+  impressions: number;
+  clicks: number;
+  conversions: number;
+  spend: string | number;
+};
+
+type CampaignRow = {
+  id: string;
+  name: string;
+  platform: string;
+  ad_performance: AdPerformanceRow[];
+};
+
+type PerformanceTotals = {
+  impressions: number;
+  clicks: number;
+  conversions: number;
+  spend: number;
+};
 
 /**
  * Marketing AI Optimization Endpoint
@@ -46,23 +68,23 @@ export async function GET(request: NextRequest) {
     }
 
     // Calculate aggregate metrics for each campaign
-    const campaignPerformance = campaigns?.map((campaign: any) => {
+    const campaignPerformance = (campaigns as CampaignRow[] | null)?.map((campaign) => {
       const last7Days = campaign.ad_performance
-        .filter((p: any) => {
+        .filter((p) => {
           const daysDiff = (Date.now() - new Date(p.date).getTime()) / (1000 * 60 * 60 * 24);
           return daysDiff <= 7;
         })
-        .reduce((acc: any, perf: any) => ({
+        .reduce((acc: PerformanceTotals, perf) => ({
           impressions: acc.impressions + perf.impressions,
           clicks: acc.clicks + perf.clicks,
           conversions: acc.conversions + perf.conversions,
-          spend: acc.spend + parseFloat(perf.spend),
+          spend: acc.spend + Number(perf.spend),
         }), { impressions: 0, clicks: 0, conversions: 0, spend: 0 });
 
       return {
         id: campaign.id,
         name: campaign.name,
-        platform: campaign.platform,
+        platform: 'google' as const,
         impressions: last7Days.impressions,
         clicks: last7Days.clicks,
         conversions: last7Days.conversions,

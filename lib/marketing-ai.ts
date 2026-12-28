@@ -243,7 +243,7 @@ export interface ChatGPTOptimization {
   }>;
   structuredData: Array<{
     type: string;
-    schema: any;
+    schema: Record<string, unknown>;
     placement: string;
   }>;
   faqContent: Array<{

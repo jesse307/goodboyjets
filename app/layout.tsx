@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Good Boy Jets - Your Tail-Wagging Private Jet Service",
-  description: "Private jet charter with a playful twist! Fast, friendly, and always ready to fly. Book your flight today and travel in tail-wagging style.",
+  title: "Good Boy Jets — Pet private jet travel, costs, and entry rules",
+  description:
+    "An independent guide for pet owners researching private jet travel with dogs and cats. Estimate ballpark charter costs, review verified entry rules, and send a charter inquiry.",
   icons: {
-    icon: '/logo.svg',
+    icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Good Boy Jets - Your Tail-Wagging Private Jet Service",
-    description: "Private jet charter with a playful twist! Fast, friendly, and always ready to fly.",
-    images: ['/logo.svg'],
-    type: 'website',
-    url: 'https://goodboyjets.com',
+    title: "Good Boy Jets — Pet private jet travel, costs, and entry rules",
+    description:
+      "In-cabin private jet travel with your dog or cat. Review verified entry rules and estimated charter ranges, then send an inquiry.",
+    type: "website",
+    url: "https://goodboyjets.com",
   },
 };
 
@@ -34,9 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${cormorant.variable} ${sourceSans.variable} antialiased`}>
         {children}
       </body>
     </html>
