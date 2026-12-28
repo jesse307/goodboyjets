@@ -38,6 +38,7 @@ If the variable is unset, the endpoint still validates the inquiry and returns a
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npm run build
 ```
 

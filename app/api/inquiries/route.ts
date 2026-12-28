@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { inquirySchema, type InquiryPayload } from "@/lib/inquiry";
+import { inquirySchema, toInquiryPayload } from "@/lib/inquiry";
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -25,15 +25,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const payload: InquiryPayload = {
-    ...parsed.data,
-    phone: parsed.data.phone || undefined,
-    tripNotes: parsed.data.tripNotes || undefined,
+  const payload = toInquiryPayload(parsed.data, {
     id: crypto.randomUUID(),
     submittedAt: new Date().toISOString(),
-    source: "goodboyjets.com",
-    siteRole: "marketing-informational",
-  };
+  });
 
   const webhookUrl = process.env.LEAD_WEBHOOK_URL;
 
