@@ -1,96 +1,46 @@
-# 🐾 Good Boy Jets
+# Good Boy Jets
 
-Your tail-wagging private jet charter service! Fast, friendly, and always ready to fly.
+Independent pet-aviation marketing and informational website for [goodboyjets.com](https://goodboyjets.com).
 
-## Features
+Pet owners can estimate ballpark private-jet costs, review verified destination entry rules, and submit a charter inquiry. Good Boy Jets does not own or operate aircraft. Inquiries flow to a DOT 14 CFR Part 295 air charter broker.
 
-- **Playful Dog-Themed Branding** - Happy dog with aviator goggles logo
-- **Single-Page Website** - Simple, focused user experience
-- **Lead Form** - Easy quote requests with fun, friendly copy
-- **Responsive Design** - Works great on all devices
-- **24/7 Contact** - Prominent phone number display
+## v1 features
 
-## Tech Stack
+- Editorial homepage with trust strip
+- Interactive **Pet Private Jet Cost & Entry Rules Tool**
+- Charter quote inquiry form
+- `POST /api/inquiries` lead endpoint
+- Part 295 and veterinary/customs disclosures
 
-- **Next.js 16** - React framework with App Router
-- **React 19** - Latest React features
-- **TypeScript** - Type-safe development
-- **Tailwind CSS 4** - Utility-first styling
-- **Supabase** - Backend ready for leads storage
+Every rule, fee, timeline, and cost range on the public site is taken from the verified research brief dated December 28, 2026.
 
-## Getting Started
+## Getting started
 
-1. Install dependencies:
 ```bash
 npm install
-```
-
-2. Set up environment variables:
-```bash
-cp .env.example .env.local
-```
-
-Add your configuration:
-```
-NEXT_PUBLIC_CONTACT_PHONE="+1 (XXX) XXX-XXXX"
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-RESEND_API_KEY=your_resend_api_key
-```
-
-3. Run development server:
-```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deployment
+## Lead webhook
 
-### Vercel (Recommended)
+Set `LEAD_WEBHOOK_URL` to forward each validated inquiry as structured JSON.
 
-1. Push to GitHub
-2. Import project in Vercel
-3. Add environment variables
-4. Deploy!
-
-### Database Setup
-
-Run the Supabase migration:
-```sql
--- See supabase-schema.sql for lead storage setup
+```bash
+LEAD_WEBHOOK_URL=https://example.com/hooks/goodboyjets
 ```
 
-## Color Palette
+If the variable is unset, the endpoint still validates the inquiry and returns a confirmation. The webhook URL is never sent to the browser.
 
-- **Orange**: `#FF9500` - Primary brand color
-- **Light Orange**: `#FFB84D` - Hover states
-- **Blue**: `#4A90E2` - Secondary accent
-- **Dark**: `#1a1a1a` - Background
-- **Light**: `#FFFFFF` - Text
+## Scripts
 
-## Project Structure
-
-```
-goodboyjets/
-├── app/                    # Next.js App Router pages
-│   ├── api/               # API routes
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Homepage
-├── components/            # React components
-│   ├── HeroSection.tsx   # Main hero with CTA
-│   ├── LeadForm.tsx      # Quote request form
-│   └── Footer.tsx        # Site footer
-├── lib/                   # Utility functions
-├── public/               # Static assets
-│   └── logo.svg          # Good Boy Jets logo
-└── types/                # TypeScript types
+```bash
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-## License
+## Legal positioning
 
-All rights reserved © 2025 Good Boy Jets
-
----
-
-**No bones about it — we're the best in the sky!** 🦴✈️
+Good Boy Jets (`goodboyjets.com`) is a marketing and informational website only. It is not a direct air carrier or air charter broker. All flights are operated by properly certificated FAA Part 135 (or equivalent international) direct air carriers.

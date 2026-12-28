@@ -35,7 +35,16 @@ export async function POST(request: NextRequest) {
 
     // Map VAPI event types to our status
     let status = eventType;
-    let callData: any = {
+    const callData: {
+      status: string;
+      updated_at: string;
+      started_at?: string;
+      ended_at?: string;
+      duration?: number;
+      cost?: number;
+      error?: string;
+      transcript?: string;
+    } = {
       status: eventType,
       updated_at: new Date().toISOString(),
     };

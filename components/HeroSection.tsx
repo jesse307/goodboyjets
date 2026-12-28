@@ -1,64 +1,30 @@
-import Image from 'next/image';
-
 export default function HeroSection() {
-  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '+1 (555) 123-4567';
-
   return (
-    <section className="min-h-[70vh] flex flex-col justify-center items-center text-center px-4 py-16 md:py-24 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a]">
-      {/* Logo */}
-      <div className="mb-8 animate-bounce-slow">
-        <Image
-          src="/logo.svg"
-          alt="Good Boy Jets Logo"
-          width={220}
-          height={80}
-          priority
-        />
+    <section id="top" className="pt-14 pb-10 md:pt-20 md:pb-14">
+      <div className="site-wrap grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
+        <div>
+          <p className="eyebrow mb-5">Private aviation for dogs and cats</p>
+          <h1 className="max-w-xl text-[3.15rem] text-forest sm:text-[4.1rem] lg:text-[4.6rem]">
+            Your pet belongs in the cabin with you.
+          </h1>
+        </div>
+        <div className="lg:pb-2">
+          <p className="max-w-md text-[1.08rem] leading-relaxed text-forest-soft">
+            Pet owners fly private so a dog or cat can ride in the cabin — not a
+            cargo hold — and board at a private FBO. Commercial under-seat size
+            limits do not apply the same way; the operator’s pet policy and the
+            destination’s entry rules still do.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="#tool" className="btn-primary">
+              Open the cost &amp; rules tool
+            </a>
+            <a href="#inquiry" className="btn-secondary">
+              Charter inquiry
+            </a>
+          </div>
+        </div>
       </div>
-
-      <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
-        Who's a <span className="text-[#FF9500]">Good Boy?</span>
-      </h1>
-      <p className="text-2xl md:text-3xl text-[#4A90E2] mb-4 font-semibold">
-        You Are! ✈️🐕
-      </p>
-      <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mb-8">
-        Fetch yourself a private jet with tail-wagging service!
-        <br />
-        Fast, friendly, and always ready to fly.
-      </p>
-
-      {/* Prominent Phone Number */}
-      <div className="mb-8 p-6 bg-gradient-to-r from-[#FF9500]/20 to-[#4A90E2]/20 border-2 border-[#FF9500] rounded-2xl shadow-lg">
-        <p className="text-sm text-gray-300 mb-2 uppercase tracking-wider">📞 Call the Pack - 24/7</p>
-        <a
-          href={`tel:${contactPhone}`}
-          className="text-4xl md:text-5xl font-bold text-[#FF9500] hover:text-[#FFB84D] transition-colors block"
-        >
-          {contactPhone}
-        </a>
-        <p className="text-sm text-gray-400 mt-2">Tap to call & get treats (discounts)!</p>
-      </div>
-
-      <div className="flex flex-col sm:flex-row gap-4">
-        <a
-          href={`tel:${contactPhone}`}
-          className="bg-[#FF9500] hover:bg-[#FFB84D] text-white font-bold px-8 py-4 rounded-full text-lg transition-all transform hover:scale-105 shadow-lg"
-        >
-          🐾 Call the Pack
-        </a>
-        <a
-          href="#quote"
-          className="bg-[#4A90E2] hover:bg-[#6BA8F0] text-white font-bold px-8 py-4 rounded-full text-lg transition-all transform hover:scale-105 shadow-lg"
-        >
-          ✈️ Request Quote
-        </a>
-      </div>
-
-      {/* Playful tagline */}
-      <p className="mt-12 text-gray-400 text-sm italic">
-        No bones about it — we're the best in the sky! 🦴
-      </p>
     </section>
   );
 }

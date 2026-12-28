@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     console.log('[VAPI Inbound] Payload type:', typeof body);
 
     // Try multiple extraction paths - VAPI can send data in different formats
-    let leadParams: any = {};
+    let leadParams: Record<string, unknown> = {};
 
     // Path 1: Direct parameters (tool call)
     if (body.from_airport_or_city || body.departure) {
@@ -48,17 +48,40 @@ export async function POST(request: NextRequest) {
 
     console.log('[VAPI Inbound] Extracted lead parameters:', JSON.stringify(leadParams, null, 2));
 
+    const asString = (value: unknown, fallback: string) =>
+      typeof value === 'string' && value.trim() ? value : fallback;
+
+    const paxValue = leadParams.pax;
+    const pax =
+      typeof paxValue === 'number'
+        ? paxValue
+        : typeof paxValue === 'string'
+          ? parseInt(paxValue, 10) || 1
+          : 1;
+
+    const urgencyValue = leadParams.urgency;
+    const urgency: 'normal' | 'urgent' | 'critical' =
+      urgencyValue === 'normal' || urgencyValue === 'urgent' || urgencyValue === 'critical'
+        ? urgencyValue
+        : 'urgent';
+
     // Apply defaults and transformations - be forgiving, capture every lead
     const processedData = {
-      from_airport_or_city: leadParams.from_airport_or_city || leadParams.departure || 'Not provided',
-      to_airport_or_city: leadParams.to_airport_or_city || leadParams.destination || 'Not provided',
-      date_time: leadParams.date_time || leadParams.departure_date || 'To be confirmed',
-      pax: typeof leadParams.pax === 'string' ? parseInt(leadParams.pax, 10) : (leadParams.pax || 1),
-      name: leadParams.name || 'Phone Lead',
-      phone: leadParams.phone || 'Not provided',
-      email: leadParams.email || 'noemail@phonelead.com',
-      urgency: (leadParams.urgency as 'normal' | 'urgent' | 'critical') || 'urgent',
-      notes: leadParams.notes || undefined,
+      from_airport_or_city: asString(
+        leadParams.from_airport_or_city ?? leadParams.departure,
+        'Not provided',
+      ),
+      to_airport_or_city: asString(
+        leadParams.to_airport_or_city ?? leadParams.destination,
+        'Not provided',
+      ),
+      date_time: asString(leadParams.date_time ?? leadParams.departure_date, 'To be confirmed'),
+      pax,
+      name: asString(leadParams.name, 'Phone Lead'),
+      phone: asString(leadParams.phone, 'Not provided'),
+      email: asString(leadParams.email, 'noemail@phonelead.com'),
+      urgency,
+      notes: typeof leadParams.notes === 'string' ? leadParams.notes : undefined,
     };
 
     console.log('[VAPI Inbound] Prepared lead data:', processedData);
